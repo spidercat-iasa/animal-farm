@@ -1,0 +1,7 @@
+# Build output and editor files: never committed.
+bin/
+obj/
+.idea/
+.vs/
+*.user
+.DS_Store

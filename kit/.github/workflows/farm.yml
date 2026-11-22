@@ -1,0 +1,6 @@
+# Runs the farm's checks on every push. Do not change this file.
+name: farm
+on: push
+jobs:
+  farm:
+    uses: spidercat-iasa/animal-farm/.github/workflows/check.yml@main
