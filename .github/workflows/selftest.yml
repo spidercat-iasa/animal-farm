@@ -1,0 +1,21 @@
+# This repository testing itself: the page's frame builder against every log a fixture produces,
+# and the tester as one file. A change that would break an old link goes red here.
+# The tester against the fixtures' code (tools/fixtures.sh) cannot run here: that code is a
+# solution, kept in the private test repository, whose own workflow runs it.
+name: selftest
+on:
+  push:
+  pull_request:
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: The page's frame builder against the logs
+        run: node tools/test-frames.js
+      - name: The site builds, and the tester as one file compiles
+        run: bash tools/build-site.sh "$RUNNER_TEMP/site" --check

@@ -1,0 +1,1 @@
+half written: the constructor, AddLast, Length and ToString only.

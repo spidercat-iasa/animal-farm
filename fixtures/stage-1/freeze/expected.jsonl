@@ -1,0 +1,203 @@
+{"farm":1,"stage":1,"scenes":["EmptyFarm","AnimalsArrive","EveryoneLeavesAndComesBack","LeavingFromTheEnd","AllAnimalsAreEqual","TwoFarms","CountingLegs","NotOnlyAnimals","ABigFarm"]}
+{"scene":"EmptyFarm"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"farm","want":[],"got":[]}
+{"call":"IsEmpty","on":"farm","args":[]}
+{"froze":10}
+{"scene-end":"EmptyFarm","result":"froze"}
+{"scene":"AnimalsArrive"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"farm","want":[],"got":[]}
+{"cast":{"id":"Boxer","name":"Boxer","is":"Horse","color":"brown","weight":950}}
+{"call":"AddLast","on":"farm","args":["Boxer"]}
+{"after":"AddLast","on":"farm","want":["Boxer"],"got":["Boxer"]}
+{"call":"IsEmpty","on":"farm","args":[]}
+{"froze":10}
+{"scene-end":"AnimalsArrive","result":"froze"}
+{"scene":"EveryoneLeavesAndComesBack"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"farm","want":[],"got":[]}
+{"cast":{"id":"Snowball","name":"Snowball","is":"Pig","color":"white","weight":140}}
+{"call":"AddLast","on":"farm","args":["Snowball"]}
+{"after":"AddLast","on":"farm","want":["Snowball"],"got":["Snowball"]}
+{"cast":{"id":"Boxer","name":"Boxer","is":"Horse","color":"brown","weight":950}}
+{"call":"AddLast","on":"farm","args":["Boxer"]}
+{"after":"AddLast","on":"farm","want":["Snowball","Boxer"],"got":["Snowball","Boxer"]}
+{"cast":{"id":"Moses","name":"Moses","is":"Raven","color":"black","weight":1}}
+{"call":"AddLast","on":"farm","args":["Moses"]}
+{"after":"AddLast","on":"farm","want":["Snowball","Boxer","Moses"],"got":["Snowball","Boxer","Moses"]}
+{"call":"RemoveFirst","on":"farm","args":[]}
+{"after":"RemoveFirst","on":"farm","answer":{"want":"Snowball","got":"Snowball"},"want":["Boxer","Moses"],"got":["Boxer","Moses"]}
+{"call":"ToString","on":"farm","args":[]}
+{"after":"ToString","on":"farm","answer":{"want":"[Boxer, Moses]","got":"[Boxer, Moses]"},"want":["Boxer","Moses"],"got":["Boxer","Moses"]}
+{"call":"Length","on":"farm","args":[]}
+{"after":"Length","on":"farm","answer":{"want":"2","got":"2"},"want":["Boxer","Moses"],"got":["Boxer","Moses"]}
+{"call":"RemoveFirst","on":"farm","args":[]}
+{"after":"RemoveFirst","on":"farm","answer":{"want":"Boxer","got":"Boxer"},"want":["Moses"],"got":["Moses"]}
+{"call":"RemoveFirst","on":"farm","args":[]}
+{"after":"RemoveFirst","on":"farm","answer":{"want":"Moses","got":"Moses"},"want":[],"got":[]}
+{"call":"IsEmpty","on":"farm","args":[]}
+{"froze":10}
+{"scene-end":"EveryoneLeavesAndComesBack","result":"froze"}
+{"scene":"LeavingFromTheEnd"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"farm","want":[],"got":[]}
+{"cast":{"id":"Boxer","name":"Boxer","is":"Horse","color":"brown","weight":950}}
+{"call":"AddLast","on":"farm","args":["Boxer"]}
+{"after":"AddLast","on":"farm","want":["Boxer"],"got":["Boxer"]}
+{"cast":{"id":"Moses","name":"Moses","is":"Raven","color":"black","weight":1}}
+{"call":"AddLast","on":"farm","args":["Moses"]}
+{"after":"AddLast","on":"farm","want":["Boxer","Moses"],"got":["Boxer","Moses"]}
+{"cast":{"id":"Clover","name":"Clover","is":"Horse","color":"bay","weight":700}}
+{"call":"AddLast","on":"farm","args":["Clover"]}
+{"after":"AddLast","on":"farm","want":["Boxer","Moses","Clover"],"got":["Boxer","Moses","Clover"]}
+{"call":"RemoveLast","on":"farm","args":[]}
+{"after":"RemoveLast","on":"farm","answer":{"want":"Clover","got":"Clover"},"want":["Boxer","Moses"],"got":["Boxer","Moses"]}
+{"call":"ToString","on":"farm","args":[]}
+{"after":"ToString","on":"farm","answer":{"want":"[Boxer, Moses]","got":"[Boxer, Moses]"},"want":["Boxer","Moses"],"got":["Boxer","Moses"]}
+{"call":"GetLast","on":"farm","args":[]}
+{"after":"GetLast","on":"farm","answer":{"want":"Moses","got":"Moses"},"want":["Boxer","Moses"],"got":["Boxer","Moses"]}
+{"call":"AddLast","on":"farm","args":["Clover"]}
+{"after":"AddLast","on":"farm","want":["Boxer","Moses","Clover"],"got":["Boxer","Moses","Clover"]}
+{"call":"ToString","on":"farm","args":[]}
+{"after":"ToString","on":"farm","answer":{"want":"[Boxer, Moses, Clover]","got":"[Boxer, Moses, Clover]"},"want":["Boxer","Moses","Clover"],"got":["Boxer","Moses","Clover"]}
+{"call":"RemoveLast","on":"farm","args":[]}
+{"after":"RemoveLast","on":"farm","answer":{"want":"Clover","got":"Clover"},"want":["Boxer","Moses"],"got":["Boxer","Moses"]}
+{"call":"RemoveLast","on":"farm","args":[]}
+{"after":"RemoveLast","on":"farm","answer":{"want":"Moses","got":"Moses"},"want":["Boxer"],"got":["Boxer"]}
+{"call":"GetFirst","on":"farm","args":[]}
+{"after":"GetFirst","on":"farm","answer":{"want":"Boxer","got":"Boxer"},"want":["Boxer"],"got":["Boxer"]}
+{"call":"GetLast","on":"farm","args":[]}
+{"after":"GetLast","on":"farm","answer":{"want":"Boxer","got":"Boxer"},"want":["Boxer"],"got":["Boxer"]}
+{"call":"RemoveLast","on":"farm","args":[]}
+{"after":"RemoveLast","on":"farm","answer":{"want":"Boxer","got":"Boxer"},"want":[],"got":[]}
+{"call":"IsEmpty","on":"farm","args":[]}
+{"froze":10}
+{"scene-end":"LeavingFromTheEnd","result":"froze"}
+{"scene":"AllAnimalsAreEqual"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"farm","want":[],"got":[]}
+{"cast":{"id":"Boxer","name":"Boxer","is":"Horse","color":"brown","weight":950}}
+{"call":"IsContains","on":"farm","args":["Boxer"]}
+{"after":"IsContains","on":"farm","answer":{"want":"false","got":"false"},"want":[],"got":[]}
+{"cast":{"id":"Napoleon","name":"Napoleon","is":"Pig","color":"black","weight":160}}
+{"call":"AddLast","on":"farm","args":["Napoleon"]}
+{"after":"AddLast","on":"farm","want":["Napoleon"],"got":["Napoleon"]}
+{"call":"AddLast","on":"farm","args":["Boxer"]}
+{"after":"AddLast","on":"farm","want":["Napoleon","Boxer"],"got":["Napoleon","Boxer"]}
+{"call":"IsContains","on":"farm","args":["Napoleon"]}
+{"after":"IsContains","on":"farm","answer":{"want":"true","got":"true"},"want":["Napoleon","Boxer"],"got":["Napoleon","Boxer"]}
+{"call":"IsContains","on":"farm","args":["Boxer"]}
+{"after":"IsContains","on":"farm","answer":{"want":"true","got":"true"},"want":["Napoleon","Boxer"],"got":["Napoleon","Boxer"]}
+{"cast":{"id":"Moses","name":"Moses","is":"Raven","color":"black","weight":1}}
+{"call":"IsContains","on":"farm","args":["Moses"]}
+{"after":"IsContains","on":"farm","answer":{"want":"false","got":"false"},"want":["Napoleon","Boxer"],"got":["Napoleon","Boxer"]}
+{"cast":{"id":"Napoleon-2","name":"Napoleon","is":"Pig","color":"black","weight":160}}
+{"call":"IsContains","on":"farm","args":["Napoleon-2"]}
+{"after":"IsContains","on":"farm","answer":{"want":"false","got":"false"},"want":["Napoleon","Boxer"],"got":["Napoleon","Boxer"]}
+{"call":"RemoveFirst","on":"farm","args":[]}
+{"after":"RemoveFirst","on":"farm","answer":{"want":"Napoleon","got":"Napoleon"},"want":["Boxer"],"got":["Boxer"]}
+{"call":"IsContains","on":"farm","args":["Napoleon"]}
+{"after":"IsContains","on":"farm","answer":{"want":"false","got":"false"},"want":["Boxer"],"got":["Boxer"]}
+{"scene-end":"AllAnimalsAreEqual","result":"ok"}
+{"scene":"TwoFarms"}
+{"new":"manor","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"manor","want":[],"got":[]}
+{"new":"pinchfield","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"pinchfield","want":[],"got":[]}
+{"cast":{"id":"Boxer","name":"Boxer","is":"Horse","color":"brown","weight":950}}
+{"call":"AddLast","on":"manor","args":["Boxer"]}
+{"after":"AddLast","on":"manor","want":["Boxer"],"got":["Boxer"]}
+{"call":"IsEmpty","on":"pinchfield","args":[]}
+{"froze":10}
+{"scene-end":"TwoFarms","result":"froze"}
+{"scene":"CountingLegs"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"farm","want":[],"got":[]}
+{"call":"Length","on":"farm","args":[]}
+{"after":"Length","on":"farm","answer":{"want":"0","got":"0"},"want":[],"got":[]}
+{"check":"TotalLegs of an empty farm","want":"0","got":"0"}
+{"cast":{"id":"Squealer","name":"Squealer","is":"Pig","color":"pink","weight":90}}
+{"call":"AddLast","on":"farm","args":["Squealer"]}
+{"after":"AddLast","on":"farm","want":["Squealer"],"got":["Squealer"]}
+{"cast":{"id":"Moses","name":"Moses","is":"Raven","color":"black","weight":1}}
+{"call":"AddLast","on":"farm","args":["Moses"]}
+{"after":"AddLast","on":"farm","want":["Squealer","Moses"],"got":["Squealer","Moses"]}
+{"cast":{"id":"Mollie","name":"Mollie","is":"Horse","color":"white","weight":500}}
+{"call":"AddLast","on":"farm","args":["Mollie"]}
+{"after":"AddLast","on":"farm","want":["Squealer","Moses","Mollie"],"got":["Squealer","Moses","Mollie"]}
+{"call":"Length","on":"farm","args":[]}
+{"after":"Length","on":"farm","answer":{"want":"3","got":"3"},"want":["Squealer","Moses","Mollie"],"got":["Squealer","Moses","Mollie"]}
+{"call":"RemoveFirst","on":"farm","args":[]}
+{"after":"RemoveFirst","on":"farm","answer":{"want":"Squealer","got":"Squealer"},"want":["Moses","Mollie"],"got":["Moses","Mollie"]}
+{"call":"AddLast","on":"farm","args":["Squealer"]}
+{"after":"AddLast","on":"farm","want":["Moses","Mollie","Squealer"],"got":["Moses","Mollie","Squealer"]}
+{"call":"RemoveFirst","on":"farm","args":[]}
+{"after":"RemoveFirst","on":"farm","answer":{"want":"Moses","got":"Moses"},"want":["Mollie","Squealer"],"got":["Mollie","Squealer"]}
+{"call":"AddLast","on":"farm","args":["Moses"]}
+{"after":"AddLast","on":"farm","want":["Mollie","Squealer","Moses"],"got":["Mollie","Squealer","Moses"]}
+{"call":"RemoveFirst","on":"farm","args":[]}
+{"after":"RemoveFirst","on":"farm","answer":{"want":"Mollie","got":"Mollie"},"want":["Squealer","Moses"],"got":["Squealer","Moses"]}
+{"call":"AddLast","on":"farm","args":["Mollie"]}
+{"after":"AddLast","on":"farm","want":["Squealer","Moses","Mollie"],"got":["Squealer","Moses","Mollie"]}
+{"check":"TotalLegs","want":"10","got":"10"}
+{"call":"ToString","on":"farm","args":[]}
+{"after":"ToString","on":"farm","answer":{"want":"[Squealer, Moses, Mollie]","got":"[Squealer, Moses, Mollie]"},"want":["Squealer","Moses","Mollie"],"got":["Squealer","Moses","Mollie"]}
+{"call":"Length","on":"farm","args":[]}
+{"after":"Length","on":"farm","answer":{"want":"3","got":"3"},"want":["Squealer","Moses","Mollie"],"got":["Squealer","Moses","Mollie"]}
+{"call":"GetLast","on":"farm","args":[]}
+{"after":"GetLast","on":"farm","answer":{"want":"Mollie","got":"Mollie"},"want":["Squealer","Moses","Mollie"],"got":["Squealer","Moses","Mollie"]}
+{"check":"What the last one says","want":"Neigh","got":"Neigh"}
+{"call":"GetFirst","on":"farm","args":[]}
+{"after":"GetFirst","on":"farm","answer":{"want":"Squealer","got":"Squealer"},"want":["Squealer","Moses","Mollie"],"got":["Squealer","Moses","Mollie"]}
+{"check":"What the first one says","want":"Oink","got":"Oink"}
+{"scene-end":"CountingLegs","result":"ok"}
+{"scene":"NotOnlyAnimals"}
+{"new":"numbers","kind":"line","class":"NodeList","of":"int"}
+{"after":"new","on":"numbers","want":[],"got":[]}
+{"call":"AddLast","on":"numbers","args":["7"]}
+{"after":"AddLast","on":"numbers","want":["7"],"got":["7"]}
+{"call":"AddLast","on":"numbers","args":["0"]}
+{"after":"AddLast","on":"numbers","want":["7","0"],"got":["7","0"]}
+{"call":"AddFirst","on":"numbers","args":["-3"]}
+{"after":"AddFirst","on":"numbers","want":["-3","7","0"],"got":["-3","7","0"]}
+{"call":"ToString","on":"numbers","args":[]}
+{"after":"ToString","on":"numbers","answer":{"want":"[-3, 7, 0]","got":"[-3, 7, 0]"},"want":["-3","7","0"],"got":["-3","7","0"]}
+{"call":"IsContains","on":"numbers","args":["0"]}
+{"after":"IsContains","on":"numbers","answer":{"want":"true","got":"true"},"want":["-3","7","0"],"got":["-3","7","0"]}
+{"call":"IsContains","on":"numbers","args":["5"]}
+{"after":"IsContains","on":"numbers","answer":{"want":"false","got":"false"},"want":["-3","7","0"],"got":["-3","7","0"]}
+{"call":"RemoveLast","on":"numbers","args":[]}
+{"after":"RemoveLast","on":"numbers","answer":{"want":"0","got":"0"},"want":["-3","7"],"got":["-3","7"]}
+{"call":"GetLast","on":"numbers","args":[]}
+{"after":"GetLast","on":"numbers","answer":{"want":"7","got":"7"},"want":["-3","7"],"got":["-3","7"]}
+{"new":"commandments","kind":"line","class":"NodeList","of":"string"}
+{"after":"new","on":"commandments","want":[],"got":[]}
+{"call":"AddLast","on":"commandments","args":["No animal shall sleep in a bed"]}
+{"after":"AddLast","on":"commandments","want":["No animal shall sleep in a bed"],"got":["No animal shall sleep in a bed"]}
+{"call":"AddLast","on":"commandments","args":["with sheets"]}
+{"after":"AddLast","on":"commandments","want":["No animal shall sleep in a bed","with sheets"],"got":["No animal shall sleep in a bed","with sheets"]}
+{"call":"Length","on":"commandments","args":[]}
+{"after":"Length","on":"commandments","answer":{"want":"2","got":"2"},"want":["No animal shall sleep in a bed","with sheets"],"got":["No animal shall sleep in a bed","with sheets"]}
+{"call":"IsContains","on":"commandments","args":["with sheets"]}
+{"after":"IsContains","on":"commandments","answer":{"want":"true","got":"true"},"want":["No animal shall sleep in a bed","with sheets"],"got":["No animal shall sleep in a bed","with sheets"]}
+{"scene-end":"NotOnlyAnimals","result":"ok"}
+{"scene":"ABigFarm"}
+{"new":"farm","kind":"line","class":"NodeList","of":"int"}
+{"after":"new","on":"farm","want":[],"got":[]}
+{"quiet":"50000 x AddLast"}
+{"quiet-end":"50000 x AddLast","calls":50000,"ms":0}
+{"quiet":"50000 x Length and GetLast"}
+{"quiet-end":"50000 x Length and GetLast","calls":100000,"ms":0}
+{"quiet":"50000 x RemoveFirst and AddLast"}
+{"quiet-end":"50000 x RemoveFirst and AddLast","calls":100000,"ms":0}
+{"call":"GetFirst","on":"farm","args":[]}
+{"after":"GetFirst","on":"farm","answer":{"want":"0","got":"0"},"size":50000,"front":["0","1","2"]}
+{"call":"GetLast","on":"farm","args":[]}
+{"after":"GetLast","on":"farm","answer":{"want":"49999","got":"49999"},"size":50000,"front":["0","1","2"]}
+{"quiet":"1000 x RemoveLast"}
+{"quiet-end":"1000 x RemoveLast","calls":1000,"ms":0}
+{"call":"Length","on":"farm","args":[]}
+{"after":"Length","on":"farm","answer":{"want":"49000","got":"49000"},"size":49000,"front":["0","1","2"]}
+{"scene-end":"ABigFarm","result":"ok"}
+{"end":true,"ok":4,"failed":0,"locked":0,"crashed":0,"froze":5}

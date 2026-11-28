@@ -2,15 +2,15 @@
 # Check 2: AnimalFarm/given is exactly the given folder of one of the stages.
 # Line endings are ignored. FARM_CENTRAL points at a checkout of the central repository.
 central="${FARM_CENTRAL:?FARM_CENTRAL is not set}"
+. "$central/checks/lib.sh"
+if name=$(farm_stage); then
+  echo "The given folder is untouched: it is $name."
+  exit 0
+fi
 closest=""; fewest=999999
 for stage in "$central"/given/stage-*/; do
-  name=$(basename "$stage")
-  if diff -r --strip-trailing-cr -q "$stage" AnimalFarm/given > /dev/null 2>&1; then
-    echo "The given folder is untouched: it is $name."
-    exit 0
-  fi
   n=$(diff -r --strip-trailing-cr -q "$stage" AnimalFarm/given 2>/dev/null | wc -l)
-  if [ "$n" -lt "$fewest" ]; then fewest=$n; closest=$name; fi
+  if [ "$n" -lt "$fewest" ]; then fewest=$n; closest=$(basename "$stage"); fi
 done
 echo "PROBLEM: AnimalFarm/given does not match the given folder of any stage."
 echo "The closest is $closest. What differs:"

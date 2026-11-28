@@ -1,0 +1,1 @@
+addFirst in lower case, RemoveLast private, IsContains with a second parameter.

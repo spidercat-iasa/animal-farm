@@ -1,0 +1,38 @@
+{"farm":1,"stage":1,"scenes":["EmptyFarm","AnimalsArrive","EveryoneLeavesAndComesBack","LeavingFromTheEnd","AllAnimalsAreEqual","TwoFarms","CountingLegs","NotOnlyAnimals","ABigFarm"]}
+{"scene":"EmptyFarm"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"locked":"NodeList<T>","why":"there is no class NodeList<T>"}
+{"scene-end":"EmptyFarm","result":"locked"}
+{"scene":"AnimalsArrive"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"locked":"NodeList<T>","why":"there is no class NodeList<T>"}
+{"scene-end":"AnimalsArrive","result":"locked"}
+{"scene":"EveryoneLeavesAndComesBack"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"locked":"NodeList<T>","why":"there is no class NodeList<T>"}
+{"scene-end":"EveryoneLeavesAndComesBack","result":"locked"}
+{"scene":"LeavingFromTheEnd"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"locked":"NodeList<T>","why":"there is no class NodeList<T>"}
+{"scene-end":"LeavingFromTheEnd","result":"locked"}
+{"scene":"AllAnimalsAreEqual"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"locked":"NodeList<T>","why":"there is no class NodeList<T>"}
+{"scene-end":"AllAnimalsAreEqual","result":"locked"}
+{"scene":"TwoFarms"}
+{"new":"manor","kind":"line","class":"NodeList","of":"Animal"}
+{"locked":"NodeList<T>","why":"there is no class NodeList<T>"}
+{"scene-end":"TwoFarms","result":"locked"}
+{"scene":"CountingLegs"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"locked":"NodeList<T>","why":"there is no class NodeList<T>"}
+{"scene-end":"CountingLegs","result":"locked"}
+{"scene":"NotOnlyAnimals"}
+{"new":"numbers","kind":"line","class":"NodeList","of":"int"}
+{"locked":"NodeList<T>","why":"there is no class NodeList<T>"}
+{"scene-end":"NotOnlyAnimals","result":"locked"}
+{"scene":"ABigFarm"}
+{"new":"farm","kind":"line","class":"NodeList","of":"int"}
+{"locked":"NodeList<T>","why":"there is no class NodeList<T>"}
+{"scene-end":"ABigFarm","result":"locked"}
+{"end":true,"ok":0,"failed":0,"locked":9,"crashed":0,"froze":0}

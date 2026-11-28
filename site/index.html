@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Animal Farm</title>
+<link rel="stylesheet" href="replay.css">
+</head>
+<body>
+<header>
+  <h1>Animal Farm <span id="stage-name"></span></h1>
+  <p id="verdict"></p>
+</header>
+
+<main id="empty">
+  <p>This page replays what a farm's code did. Open it from the <b>Watch your farm</b> link of a
+     push, or drop a <code>farm-log.jsonl</code> file anywhere on the page.</p>
+  <p><label class="pick">Choose a log file <input type="file" id="file" accept=".jsonl,.json,.txt"></label></p>
+  <p id="message" role="alert"></p>
+  <div id="samples" hidden><p>Or watch a sample:</p><ul id="sample-list"></ul></div>
+</main>
+
+<main id="replay" hidden>
+  <nav id="scenes" aria-label="Scenes"></nav>
+  <section id="stage">
+    <h2 id="scene-title"></h2>
+    <p id="scene-words"></p>
+    <div id="yard"></div>
+    <div id="caption" aria-live="polite">
+      <p id="caption-call"></p>
+      <p id="caption-detail"></p>
+    </div>
+    <div id="controls">
+      <button id="prev-scene" title="Previous scene" aria-label="Previous scene">&#x23EE;</button>
+      <button id="back" title="One step back (left arrow)" aria-label="One step back">&#x25C0;</button>
+      <button id="play" title="Play or pause (space)" aria-label="Play">&#x25B6;</button>
+      <button id="forward" title="One step forward (right arrow)" aria-label="One step forward">&#x25B6;&#xFE0E;|</button>
+      <button id="next-scene" title="Next scene" aria-label="Next scene">&#x23ED;</button>
+      <input type="range" id="scrubber" min="0" max="0" value="0" aria-label="Position in the replay">
+      <span id="position"></span>
+    </div>
+  </section>
+</main>
+
+<script src="frames.js"></script>
+<script src="draw/line.js"></script>
+<script src="stages/stage-1.js"></script>
+<script src="replay.js"></script>
+</body>
+</html>

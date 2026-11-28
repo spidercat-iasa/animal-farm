@@ -1,0 +1,1 @@
+RemoveLast forgets the farm with one animal, and follows an arrow that points nowhere.

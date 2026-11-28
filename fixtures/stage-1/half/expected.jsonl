@@ -1,0 +1,104 @@
+{"farm":1,"stage":1,"scenes":["EmptyFarm","AnimalsArrive","EveryoneLeavesAndComesBack","LeavingFromTheEnd","AllAnimalsAreEqual","TwoFarms","CountingLegs","NotOnlyAnimals","ABigFarm"]}
+{"scene":"EmptyFarm"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"farm","want":[],"got":[]}
+{"call":"IsEmpty","on":"farm","args":[]}
+{"locked":"IsEmpty","why":"NodeList has no method IsEmpty"}
+{"scene-end":"EmptyFarm","result":"locked"}
+{"scene":"AnimalsArrive"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"farm","want":[],"got":[]}
+{"cast":{"id":"Boxer","name":"Boxer","is":"Horse","color":"brown","weight":950}}
+{"call":"AddLast","on":"farm","args":["Boxer"]}
+{"after":"AddLast","on":"farm","want":["Boxer"],"got":["Boxer"]}
+{"call":"IsEmpty","on":"farm","args":[]}
+{"locked":"IsEmpty","why":"NodeList has no method IsEmpty"}
+{"scene-end":"AnimalsArrive","result":"locked"}
+{"scene":"EveryoneLeavesAndComesBack"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"farm","want":[],"got":[]}
+{"cast":{"id":"Snowball","name":"Snowball","is":"Pig","color":"white","weight":140}}
+{"call":"AddLast","on":"farm","args":["Snowball"]}
+{"after":"AddLast","on":"farm","want":["Snowball"],"got":["Snowball"]}
+{"cast":{"id":"Boxer","name":"Boxer","is":"Horse","color":"brown","weight":950}}
+{"call":"AddLast","on":"farm","args":["Boxer"]}
+{"after":"AddLast","on":"farm","want":["Snowball","Boxer"],"got":["Snowball","Boxer"]}
+{"cast":{"id":"Moses","name":"Moses","is":"Raven","color":"black","weight":1}}
+{"call":"AddLast","on":"farm","args":["Moses"]}
+{"after":"AddLast","on":"farm","want":["Snowball","Boxer","Moses"],"got":["Snowball","Boxer","Moses"]}
+{"call":"RemoveFirst","on":"farm","args":[]}
+{"locked":"RemoveFirst","why":"NodeList has no method RemoveFirst"}
+{"scene-end":"EveryoneLeavesAndComesBack","result":"locked"}
+{"scene":"LeavingFromTheEnd"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"farm","want":[],"got":[]}
+{"cast":{"id":"Boxer","name":"Boxer","is":"Horse","color":"brown","weight":950}}
+{"call":"AddLast","on":"farm","args":["Boxer"]}
+{"after":"AddLast","on":"farm","want":["Boxer"],"got":["Boxer"]}
+{"cast":{"id":"Moses","name":"Moses","is":"Raven","color":"black","weight":1}}
+{"call":"AddLast","on":"farm","args":["Moses"]}
+{"after":"AddLast","on":"farm","want":["Boxer","Moses"],"got":["Boxer","Moses"]}
+{"cast":{"id":"Clover","name":"Clover","is":"Horse","color":"bay","weight":700}}
+{"call":"AddLast","on":"farm","args":["Clover"]}
+{"after":"AddLast","on":"farm","want":["Boxer","Moses","Clover"],"got":["Boxer","Moses","Clover"]}
+{"call":"RemoveLast","on":"farm","args":[]}
+{"locked":"RemoveLast","why":"NodeList has no method RemoveLast"}
+{"scene-end":"LeavingFromTheEnd","result":"locked"}
+{"scene":"AllAnimalsAreEqual"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"farm","want":[],"got":[]}
+{"cast":{"id":"Boxer","name":"Boxer","is":"Horse","color":"brown","weight":950}}
+{"call":"IsContains","on":"farm","args":["Boxer"]}
+{"locked":"IsContains","why":"NodeList has no method IsContains"}
+{"scene-end":"AllAnimalsAreEqual","result":"locked"}
+{"scene":"TwoFarms"}
+{"new":"manor","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"manor","want":[],"got":[]}
+{"new":"pinchfield","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"pinchfield","want":[],"got":[]}
+{"cast":{"id":"Boxer","name":"Boxer","is":"Horse","color":"brown","weight":950}}
+{"call":"AddLast","on":"manor","args":["Boxer"]}
+{"after":"AddLast","on":"manor","want":["Boxer"],"got":["Boxer"]}
+{"call":"IsEmpty","on":"pinchfield","args":[]}
+{"locked":"IsEmpty","why":"NodeList has no method IsEmpty"}
+{"scene-end":"TwoFarms","result":"locked"}
+{"scene":"CountingLegs"}
+{"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
+{"after":"new","on":"farm","want":[],"got":[]}
+{"call":"Length","on":"farm","args":[]}
+{"after":"Length","on":"farm","answer":{"want":"0","got":"0"},"want":[],"got":[]}
+{"check":"TotalLegs of an empty farm","want":"0","got":"0"}
+{"cast":{"id":"Squealer","name":"Squealer","is":"Pig","color":"pink","weight":90}}
+{"call":"AddLast","on":"farm","args":["Squealer"]}
+{"after":"AddLast","on":"farm","want":["Squealer"],"got":["Squealer"]}
+{"cast":{"id":"Moses","name":"Moses","is":"Raven","color":"black","weight":1}}
+{"call":"AddLast","on":"farm","args":["Moses"]}
+{"after":"AddLast","on":"farm","want":["Squealer","Moses"],"got":["Squealer","Moses"]}
+{"cast":{"id":"Mollie","name":"Mollie","is":"Horse","color":"white","weight":500}}
+{"call":"AddLast","on":"farm","args":["Mollie"]}
+{"after":"AddLast","on":"farm","want":["Squealer","Moses","Mollie"],"got":["Squealer","Moses","Mollie"]}
+{"call":"Length","on":"farm","args":[]}
+{"after":"Length","on":"farm","answer":{"want":"3","got":"3"},"want":["Squealer","Moses","Mollie"],"got":["Squealer","Moses","Mollie"]}
+{"call":"RemoveFirst","on":"farm","args":[]}
+{"locked":"RemoveFirst","why":"NodeList has no method RemoveFirst"}
+{"scene-end":"CountingLegs","result":"locked"}
+{"scene":"NotOnlyAnimals"}
+{"new":"numbers","kind":"line","class":"NodeList","of":"int"}
+{"after":"new","on":"numbers","want":[],"got":[]}
+{"call":"AddLast","on":"numbers","args":["7"]}
+{"after":"AddLast","on":"numbers","want":["7"],"got":["7"]}
+{"call":"AddLast","on":"numbers","args":["0"]}
+{"after":"AddLast","on":"numbers","want":["7","0"],"got":["7","0"]}
+{"call":"AddFirst","on":"numbers","args":["-3"]}
+{"locked":"AddFirst","why":"NodeList has no method AddFirst"}
+{"scene-end":"NotOnlyAnimals","result":"locked"}
+{"scene":"ABigFarm"}
+{"new":"farm","kind":"line","class":"NodeList","of":"int"}
+{"after":"new","on":"farm","want":[],"got":[]}
+{"quiet":"50000 x AddLast"}
+{"quiet-end":"50000 x AddLast","calls":50000,"ms":0}
+{"quiet":"50000 x Length and GetLast"}
+{"call":"GetLast","on":"farm","args":[]}
+{"locked":"GetLast","why":"NodeList has no method GetLast"}
+{"scene-end":"ABigFarm","result":"locked"}
+{"end":true,"ok":0,"failed":0,"locked":9,"crashed":0,"froze":0}

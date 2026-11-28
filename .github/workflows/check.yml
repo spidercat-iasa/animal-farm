@@ -2,29 +2,48 @@
 name: check
 on:
   workflow_call:
+    inputs:
+      central-ref:
+        description: The branch of animal-farm the checks are taken from. Only for testing the checks themselves.
+        type: string
+        default: main
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # A newer push to the same branch replaces an older run that is still going.
+    concurrency:
+      group: farm-${{ github.ref }}
+      cancel-in-progress: true
     env:
       FARM_CENTRAL: ${{ github.workspace }}/.farm-central
+      FARM_CENTRAL_REF: ${{ inputs.central-ref }}
       DOTNET_ROLL_FORWARD: Major
       DOTNET_NOLOGO: "true"
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
     steps:
       - name: The student's farm
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: The shared checks
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: spidercat-iasa/animal-farm
+          ref: ${{ inputs.central-ref }}
           path: .farm-central
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
       - name: 1. Layout
         run: bash "$FARM_CENTRAL/checks/layout.sh"
       - name: 2. The given folder is untouched
         run: bash "$FARM_CENTRAL/checks/given.sh"
-      - name: 3. Build and run
-        run: bash "$FARM_CENTRAL/checks/run.sh"
+      - name: 3. Build, and play the scenes
+        run: FARM_OUT="$RUNNER_TEMP/farm" bash "$FARM_CENTRAL/checks/replay.sh"
+      - name: The log, as a file
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: farm-log
+          path: ${{ runner.temp }}/farm/farm-log.jsonl
+          if-no-files-found: ignore
+          retention-days: 30
