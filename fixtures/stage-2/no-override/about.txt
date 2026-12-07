@@ -1,0 +1,1 @@
+the dog's JoinLine has no override, so it hides the parent's and the dog joins politely.

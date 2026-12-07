@@ -1,0 +1,1 @@
+the mad cow is a cow that overrides nothing: the bonus fails, and the run is still ok.

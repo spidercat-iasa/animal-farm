@@ -47,6 +47,8 @@
     }
     var byId = {};
     (list(lines[0].scenes) || []).forEach(function (id) { addScene(id); });
+    // A bonus scene is played and shown, and whatever its result the run is not judged by it.
+    (list(lines[0].optional) || []).forEach(function (id) { if (byId[id]) byId[id].optional = true; });
 
     var scene = null;         // the scene being played
     var structures = [];      // its structures, as of the last line read
@@ -55,7 +57,7 @@
     function addScene(id) {
       if (byId[id]) return byId[id];
       var s = { id: id, index: replay.scenes.length, result: "not-played", first: -1, last: -1,
-                problem: -1, needs: null, why: null, cast: {} };
+                problem: -1, needs: null, why: null, cast: {}, optional: false };
       byId[id] = s;
       replay.scenes.push(s);
       return s;
@@ -128,6 +130,7 @@
       } else if (typeof line.call === "string") {
         if (pending && pending.type === "quiet") pending.status = "interrupted";
         pending = addFrame("call", { status: "pending", on: line.on || null, op: line.call,
+                                     by: typeof line.by === "string" ? line.by : null,
                                      args: list(line.args) || [],
                                      text: line.call + "(" + (list(line.args) || []).join(", ") + ")" });
       } else if (typeof line.after === "string") {
@@ -200,6 +203,11 @@
     return replay.scenes.filter(function (s) { return s.result === result; }).length;
   }
 
+  // The scenes the run is judged by: all but the bonus ones.
+  function required(replay) {
+    return replay.scenes.filter(function (s) { return !s.optional; });
+  }
+
   // "v1.<gzip, base64url>" -> a promise of the log's text.
   function unpack(fragment) {
     var match = /^#?v(\d+)\.([A-Za-z0-9_-]+)$/.exec(fragment);
@@ -215,7 +223,7 @@
     return new Response(stream).text();
   }
 
-  var api = { build: build, parseLines: parseLines, unpack: unpack, count: count, READS: READS };
+  var api = { build: build, parseLines: parseLines, unpack: unpack, count: count, required: required, READS: READS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.FarmFrames = api;
 })(typeof window !== "undefined" ? window : this);

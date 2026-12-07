@@ -69,14 +69,23 @@
     return (window.FarmStories || {})[replay.stage] || { scenes: {} };
   }
 
+  // The story's words for something the tester does itself; its name in the log otherwise.
+  function words(op) {
+    var entry = (story().doings || {})[op];
+    return entry || op;
+  }
+
   function sceneTitle(scene) {
     var entry = story().scenes[scene.id];
     return entry && entry.title ? entry.title : scene.id;
   }
 
   function verdict() {
-    var ok = FarmFrames.count(replay, "ok"), all = replay.scenes.length;
+    var needed = FarmFrames.required(replay), all = needed.length;
+    var ok = needed.filter(function (s) { return s.result === "ok"; }).length;
     var text = ok === all ? "Every scene played to its end." : ok + " of " + all + " scenes ok.";
+    var bonus = replay.scenes.filter(function (s) { return s.optional; });
+    if (bonus.length) text += bonus.every(function (s) { return s.result === "ok"; }) ? " The bonus too." : " The bonus is not done.";
     if (replay.stopped === "time-limit") text += " The run was stopped at its time limit.";
     else if (replay.stopped === "died") text += " The run stopped before it finished.";
     else if (!replay.ended) text += " The log has no closing line: the run was cut off.";
@@ -99,7 +108,7 @@
     if (frame.type === "quiet")
       return frame.status === "interrupted" ? "Stopped part way: see the next step."
         : frame.calls + " calls, each one checked, in " + frame.ms + " ms.";
-    if (frame.fail === "diverged") return "Your farm and the farm as it should be part here.";
+    if (frame.fail === "diverged") return "Yours and what it should be part here.";
     if (frame.fail === "answer") return "Should answer " + a.want + "; yours answered " + a.got + ".";
     if (a) return "Answered " + a.got + ".";
     return "";
@@ -129,14 +138,14 @@
     $("stage-name").textContent = "stage " + replay.stage + (name ? ": " + name : "");
     document.title = "Animal Farm, stage " + replay.stage;
     $("verdict").textContent = verdict();
-    $("verdict").className = FarmFrames.count(replay, "ok") === replay.scenes.length && replay.ended ? "all-ok" : "";
+    $("verdict").className = FarmFrames.required(replay).every(function (s) { return s.result === "ok"; }) && replay.ended ? "all-ok" : "";
 
     var nav = $("scenes");
     nav.textContent = "";
     replay.scenes.forEach(function (scene) {
       var button = document.createElement("button");
       var title = document.createElement("span");
-      title.textContent = (scene.index + 1) + ". " + sceneTitle(scene);
+      title.textContent = (scene.index + 1) + ". " + sceneTitle(scene) + (scene.optional ? " (bonus)" : "");
       var result = document.createElement("span");
       result.className = "result r-" + scene.result;
       result.textContent = (RESULT_WORDS[scene.result] || scene.result) + (scene.result === "locked" ? ": needs " + scene.needs : "");
@@ -185,7 +194,12 @@
     }
 
     var call = frame.text;
-    if (frame.on && (frame.type === "call" || frame.type === "new")) call = frame.on + (frame.type === "new" ? " = " : ".") + call;
+    // A call is written as the code that made it: the structure's own operation, farm.AddLast(x),
+    // or someone else's that was handed the structure, jessie.JoinLine(line). A call with an
+    // empty "by" is the tester's own doing and is said in words.
+    if (frame.type === "call" && frame.by === "") call = frame.on + ": " + words(frame.op);
+    else if (frame.type === "call" && frame.by) call = frame.by + "." + call;
+    else if (frame.on && (frame.type === "call" || frame.type === "new")) call = frame.on + (frame.type === "new" ? " = " : ".") + call;
     if (frame.type === "check") call = frame.text + ": should be " + frame.answer.want + ", is " + frame.answer.got;
     if (frame.type === "scene" || frame.type === "scene-end") call = "";
     $("caption-call").textContent = call;

@@ -45,7 +45,8 @@ for stage in tester/stage-*/; do
       exit 1
     fi
     (cd "$work" && DOTNET_ROLL_FORWARD=Major FARM_LOG="$work/log.jsonl" dotnet run --no-build > "$work/console.txt" 2>&1)
-    if ! grep -q '"locked":"NodeList<T>"' "$work/log.jsonl"; then
+    # With only the given folder there, the first class a scene needs is missing: a scene is locked.
+    if ! grep -q '"locked":' "$work/log.jsonl"; then
       echo "PROBLEM: the one-file tester of $name did not run as expected."; tail -5 "$work/console.txt"
       exit 1
     fi

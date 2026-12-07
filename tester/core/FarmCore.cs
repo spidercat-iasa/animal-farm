@@ -37,6 +37,7 @@ namespace FarmKit
         public string Title;
         public SceneBody Body;
         public int Seconds;
+        public bool Optional;   // a bonus: played and shown, but it never turns the run red
     }
 
     public class StagePlan
@@ -57,6 +58,13 @@ namespace FarmKit
             plan.Body = body;
             plan.Seconds = seconds;
             this.Scenes.Add(plan);
+        }
+
+        // A scene for a bonus part of the stage. It may stay locked, or fail, and the run is still ok.
+        public void Bonus(string id, string title, SceneBody body)
+        {
+            Scene(id, title, body, 10);
+            this.Scenes[this.Scenes.Count - 1].Optional = true;
         }
     }
 
@@ -176,7 +184,7 @@ namespace FarmKit
     {
         private const int Big = 24;     // a structure longer than this is logged as a summary
 
-        private Log log;
+        internal Log log;
         private bool quiet;
         private long quietCalls;
         private Json pending;       // a call made quietly, written only if it goes wrong
@@ -355,7 +363,7 @@ namespace FarmKit
 
         // ---- finding their classes and methods ------------------------------------------------
 
-        private Type FindClass(string className, int typeParameters, string generic)
+        internal Type FindClass(string className, int typeParameters, string generic)
         {
             string wanted = typeParameters > 0 ? className + "`" + typeParameters : className;
             Type sameLetters = null;
@@ -426,14 +434,14 @@ namespace FarmKit
             this.pending = null;
         }
 
-        private void Lock(string needs, string why)
+        internal void Lock(string needs, string why)
         {
             Reveal();
             this.log.Write(new Json().S("locked", needs).S("why", why));
             throw new Stop("locked", "Needs " + needs + ": " + why + ".");
         }
 
-        private void Crash(Exception e, string shown)
+        internal void Crash(Exception e, string shown)
         {
             Reveal();
             string kind = e == null ? "Exception" : e.GetType().Name;
@@ -445,7 +453,7 @@ namespace FarmKit
 
         // The name a value goes by in the log. An animal is announced the first time it is seen;
         // a second animal with the same name gets a number, since it is a different animal.
-        private string Id(object value)
+        internal string Id(object value)
         {
             Animal animal = value as Animal;
             if (animal == null) return Words.Plain(value);
@@ -679,9 +687,16 @@ namespace FarmKit
         private static void Begin(Log log, int stage, List<ScenePlan> scenes)
         {
             List<string> ids = new List<string>();
-            foreach (ScenePlan plan in scenes) ids.Add(plan.Id);
+            List<string> optional = new List<string>();
+            foreach (ScenePlan plan in scenes)
+            {
+                ids.Add(plan.Id);
+                if (plan.Optional) optional.Add(plan.Id);
+            }
             log.Start();
-            log.Write(new Json().N("farm", Format).N("stage", stage).L("scenes", ids));
+            Json header = new Json().N("farm", Format).N("stage", stage).L("scenes", ids);
+            if (optional.Count > 0) header.L("optional", optional);
+            log.Write(header);
         }
 
         private static Outcome Play(ScenePlan plan, Log log)
@@ -813,7 +828,16 @@ namespace FarmKit
                 if (count.Key != "tester-error" || count.Value > 0) end.N(count.Key, count.Value);
             log.Write(end);
 
-            bool allOk = counts["ok"] == outcomes.Count;
+            // A bonus scene is counted apart: whatever its result, it does not decide the run.
+            int required = 0, requiredOk = 0, bonus = 0, bonusOk = 0;
+            foreach (Outcome o in outcomes)
+            {
+                if (o.Plan.Optional) { bonus++; if (o.Result == "ok") bonusOk++; }
+                else { required++; if (o.Result == "ok") requiredOk++; }
+            }
+            bool allOk = requiredOk == required;
+            string verdict = allOk ? "All ok" : requiredOk + " of " + required + " scenes ok";
+            if (bonus > 0) verdict += bonusOk == bonus ? ", and the bonus too" : ", the bonus is not done";
             string link = Link(log);
 
             Console.WriteLine();
@@ -821,11 +845,11 @@ namespace FarmKit
             foreach (Outcome o in outcomes)
             {
                 number++;
-                Console.WriteLine("  " + o.Result.ToUpperInvariant().PadRight(8) + number + ". " + o.Plan.Title);
+                Console.WriteLine("  " + o.Result.ToUpperInvariant().PadRight(8) + number + ". " + o.Plan.Title + (o.Plan.Optional ? " (bonus)" : ""));
                 if (o.Say != null) Console.WriteLine("          " + o.Say);
             }
             Console.WriteLine();
-            Console.WriteLine(allOk ? "All ok." : counts["ok"] + " of " + outcomes.Count + " scenes ok.");
+            Console.WriteLine(verdict + ".");
             Console.WriteLine();
             if (link != null) Console.WriteLine("Watch your farm: " + link);
             else Console.WriteLine("Watch your farm: open " + Page + " and drop this file on it: " + System.IO.Path.GetFullPath(log.Path));
@@ -834,7 +858,7 @@ namespace FarmKit
             if (summaryPath != null)
             {
                 StringBuilder md = new StringBuilder();
-                md.Append(allOk ? "## All ok\n\n" : "## " + counts["ok"] + " of " + outcomes.Count + " scenes ok\n\n");
+                md.Append("## " + verdict + "\n\n");
                 if (link != null) md.Append("**[Watch your farm](" + link + ")**\n\n");
                 else md.Append("**Watch your farm:** download `farm-log` below, open " + Page + " and drop the file on the page.\n\n");
                 md.Append("| | scene | result | |\n|---|---|---|---|\n");
@@ -843,7 +867,7 @@ namespace FarmKit
                 {
                     number++;
                     string say = o.Say == null ? "" : o.Say.Replace("|", "\\|").Replace("<", "&lt;").Replace("\n", " ");
-                    md.Append("| " + number + " | " + o.Plan.Title + " | " + o.Result + " | " + say + " |\n");
+                    md.Append("| " + number + " | " + o.Plan.Title + (o.Plan.Optional ? " (bonus)" : "") + " | " + o.Result + " | " + say + " |\n");
                 }
                 File.WriteAllText(summaryPath, md.ToString());
             }

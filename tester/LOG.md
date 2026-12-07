@@ -24,7 +24,8 @@ the format; the tester (`core/FarmCore.cs`) and the page (`site/frames.js`) foll
 {"farm":1,"stage":1,"scenes":["EmptyFarm","AnimalsArrive"]}
 ```
 The header: format, stage, and every scene that will be played, so a log that stops early still
-knows what never ran.
+knows what never ran. It may carry `"optional":["TheCows"]`: the scenes that are a bonus. They are
+played and logged like any other, and the run is not judged by their result.
 
 ```
 {"scene":"AnimalsArrive"}
@@ -43,8 +44,10 @@ An animal, the first time the scene meets it.
 {"new":"farm","kind":"line","class":"NodeList","of":"Animal"}
 {"after":"new","on":"farm","want":[],"got":[]}
 ```
-A structure of the student's: the name the scene gives it, its kind (which decides how it is
-drawn), their class, and the type it holds.
+A structure: the name the scene gives it, its kind (which decides how it is drawn), its class,
+and the type it holds. In stage 1 it is the student's own. From stage 2 it may be the tester's,
+handed to the student's code: the feeding line is a queue of the tester's that their animals
+join, and `got` is then read from it directly, not through a `ToString`.
 
 ```
 {"call":"AddFirst","on":"farm","args":["Napoleon"]}
@@ -53,6 +56,10 @@ drawn), their class, and the type it holds.
 A call. `call` is written before the student's code runs and `after` when it has returned, so a
 `call` with nothing after it is where the run stopped.
 
+- `by`: who makes the call, when it is not an operation of the structure itself. An animal
+  joining the feeding line is `{"call":"JoinLine","by":"Jessie","on":"line","args":["line"]}`,
+  which reads `Jessie.JoinLine(line)`. An empty `by` marks something the tester does itself and
+  not the student's code, such as emptying the line between two mornings.
 - `want`: what the structure should hold, front first, as ids.
 - `got`: what theirs holds, read through their own `ToString`. Absent while `ToString` is not
   written. When what it prints is not of the shape `[a, b]`, `gotText` carries it raw instead.

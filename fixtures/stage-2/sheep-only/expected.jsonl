@@ -1,0 +1,59 @@
+{"farm":1,"stage":2,"scenes":["PoliteAnimals","APigArrives","PigsBehindPigs","TheDog","NapoleonArrives","AfterNapoleon","AWholeMorning","TheCows"],"optional":["TheCows"]}
+{"scene":"PoliteAnimals"}
+{"new":"line","kind":"line","class":"FeedingLine","of":"Animal"}
+{"after":"new","on":"line","want":[],"got":[]}
+{"cast":{"id":"Boxer","name":"Boxer","is":"Horse","color":"brown","weight":950}}
+{"call":"JoinLine","by":"Boxer","on":"line","args":["line"]}
+{"after":"JoinLine","on":"line","want":["Boxer"],"got":["Boxer"]}
+{"cast":{"id":"Moses","name":"Moses","is":"Raven","color":"black","weight":1}}
+{"call":"JoinLine","by":"Moses","on":"line","args":["line"]}
+{"after":"JoinLine","on":"line","want":["Boxer","Moses"],"got":["Boxer","Moses"]}
+{"cast":{"id":"Dolly","name":"Dolly","is":"Sheep","color":"white","weight":60}}
+{"call":"JoinLine","by":"Dolly","on":"line","args":["line"]}
+{"after":"JoinLine","on":"line","want":["Boxer","Moses","Dolly"],"got":["Boxer","Moses","Dolly"]}
+{"cast":{"id":"Muriel","name":"Muriel","is":"Sheep","color":"white","weight":55}}
+{"call":"JoinLine","by":"Muriel","on":"line","args":["line"]}
+{"after":"JoinLine","on":"line","want":["Boxer","Moses","Dolly","Muriel"],"got":["Boxer","Moses","Dolly","Muriel"]}
+{"scene-end":"PoliteAnimals","result":"ok"}
+{"scene":"APigArrives"}
+{"new":"line","kind":"line","class":"FeedingLine","of":"Animal"}
+{"after":"new","on":"line","want":[],"got":[]}
+{"locked":"Pig","why":"there is no class Pig"}
+{"scene-end":"APigArrives","result":"locked"}
+{"scene":"PigsBehindPigs"}
+{"new":"line","kind":"line","class":"FeedingLine","of":"Animal"}
+{"after":"new","on":"line","want":[],"got":[]}
+{"locked":"Pig","why":"there is no class Pig"}
+{"scene-end":"PigsBehindPigs","result":"locked"}
+{"scene":"TheDog"}
+{"new":"line","kind":"line","class":"FeedingLine","of":"Animal"}
+{"after":"new","on":"line","want":[],"got":[]}
+{"locked":"Dog","why":"there is no class Dog"}
+{"scene-end":"TheDog","result":"locked"}
+{"scene":"NapoleonArrives"}
+{"new":"line","kind":"line","class":"FeedingLine","of":"Animal"}
+{"after":"new","on":"line","want":[],"got":[]}
+{"locked":"Napoleon","why":"there is no class Napoleon"}
+{"scene-end":"NapoleonArrives","result":"locked"}
+{"scene":"AfterNapoleon"}
+{"new":"line","kind":"line","class":"FeedingLine","of":"Animal"}
+{"after":"new","on":"line","want":[],"got":[]}
+{"cast":{"id":"Boxer","name":"Boxer","is":"Horse","color":"brown","weight":950}}
+{"call":"JoinLine","by":"Boxer","on":"line","args":["line"]}
+{"after":"JoinLine","on":"line","want":["Boxer"],"got":["Boxer"]}
+{"cast":{"id":"Dolly","name":"Dolly","is":"Sheep","color":"white","weight":60}}
+{"call":"JoinLine","by":"Dolly","on":"line","args":["line"]}
+{"after":"JoinLine","on":"line","want":["Boxer","Dolly"],"got":["Boxer","Dolly"]}
+{"locked":"Napoleon","why":"there is no class Napoleon"}
+{"scene-end":"AfterNapoleon","result":"locked"}
+{"scene":"AWholeMorning"}
+{"new":"line","kind":"line","class":"FeedingLine","of":"Animal"}
+{"after":"new","on":"line","want":[],"got":[]}
+{"locked":"Pig","why":"there is no class Pig"}
+{"scene-end":"AWholeMorning","result":"locked"}
+{"scene":"TheCows"}
+{"new":"line","kind":"line","class":"FeedingLine","of":"Animal"}
+{"after":"new","on":"line","want":[],"got":[]}
+{"locked":"Cow","why":"there is no class Cow"}
+{"scene-end":"TheCows","result":"locked"}
+{"end":true,"ok":1,"failed":0,"locked":7,"crashed":0,"froze":0}
